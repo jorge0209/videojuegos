@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Listado</title>
+  <link rel="stylesheet" th:href="@{/folder/styles.css}">
+
+</head>
+<body>
+<h1>Videojuegos destacados</h1>
+
+<ul>
+  <li th:each="v : ${listaVideojuegos}">
+    <img th:src="@{${v.image}}" alt="portada" width="140" style="vertical-align:middle"/>
+    &nbsp;<strong th:text="${v.title}">Title</strong>
+    — <span th:text="${v.gender}">Gender</span>
+    — $<span th:text="${v.price}">0.0</span>
+  </li>
+</ul>
+
+</body>
+</html>
