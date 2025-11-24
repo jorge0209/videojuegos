@@ -12,18 +12,25 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class videojuegoController {
 
-    private final videojuegoService servicio;
+    private final videojuegoService videojuegoService;
 
-    public videojuegoController(videojuegoService servicio) {
-        this.servicio = servicio;
+    public videojuegoController(videojuegoService videojuegoService) {
+        this.videojuegoService = videojuegoService;
     }
 
+    
     @GetMapping("/")
-    public String inicio(Model model) {
+public String homeRedirect() {
+    return "redirect:/videojuegos";
+}
 
-        model.addAttribute("listaVideojuegos", servicio.buscarDestacados());
 
-        return "listado";
+    @GetMapping("/videojuegos")
+    public String listarVideojuegos(Model model) {
+        model.addAttribute("videojuegos", videojuegoService.listar());
+        return "listado"; 
     }
 }
+
+
 
